@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Set Cookie to Browser</title>
+</head>
+<body>
+    <h3>Paste Cookie Facebook vào đây:</h3>
+    <textarea id="cookie" style="width:100%;height:200px;"></textarea>
+    <br><br>
+    <button onclick="setCookie()">Set Cookie</button>
+
+    <script>
+        function setCookie() {
+            const input = document.getElementById('cookie').value;
+            const cookies = input.split('; ');
+
+            cookies.forEach(c => {
+                document.cookie = c + '; path=/; domain=.facebook.com';
+            });
+
+            alert("Đã set cookie! Nhấn OK để vào Facebook.");
+            window.location.href = "https://facebook.com";
+        }
+    </script>
+</body>
+</html>
